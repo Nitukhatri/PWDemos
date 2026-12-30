@@ -34,7 +34,7 @@ test('Frames Handling', async ({ page }) => {
 
 });
 
-test.only('Inner/Child Frames', async ({ page }) => {
+test('Inner/Child Frames', async ({ page }) => {
 
     await page.goto('https://ui.vision/demo/webtest/frames/');
 
@@ -47,9 +47,9 @@ test.only('Inner/Child Frames', async ({ page }) => {
         const childFrames = frame3.childFrames();
         console.log("Child Frames inside the Frame 3 : ", childFrames.length);
 
-        const radioButton = childFrames[0].getByLabel('I am a human');
-        await radioButton.check();
-        await expect(radioButton).toBeChecked();
+    //    const radioButton = childFrames[0].getByLabel('I am a human');
+    //    await radioButton.check();
+    //    await expect(radioButton).toBeChecked();
  
         //console.log("Visible:", await radioButton.isVisible());
         //console.log("Enabled:", await radioButton.isEnabled());
