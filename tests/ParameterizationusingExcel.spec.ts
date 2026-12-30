@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-import * as XLSX from 'xlsx';
 import path from 'path';
 import fs from 'fs';
 
@@ -8,32 +7,15 @@ interface User {
     password: string;
 }
 
-// Excel file path
-const filePath = path.join(process.cwd(), 'tests', 'testData.xlsx');
+const jsonFilePath = path.join(process.cwd(), 'tests', 'testData.json');
 
-console.log('Excel path:', filePath);
-
-if (!fs.existsSync(filePath)) {
-    throw new Error(`Excel file not found: ${filePath}`);
+if (!fs.existsSync(jsonFilePath)) {
+    throw new Error(`JSON test data file not found: ${jsonFilePath}`);
 }
 
-// Read Excel file
-const workbook = XLSX.readFile(filePath);
+const users: User[] = JSON.parse(fs.readFileSync(jsonFilePath, 'utf8')) as User[];
 
-// Get first worksheet
-const sheetName = workbook.SheetNames[0];
-const worksheet = workbook.Sheets[sheetName];
-
-if (!worksheet) {
-    throw new Error('Worksheet not found!');
-}
-
-// Convert worksheet rows into JavaScript objects in memory
-const users: User[] = XLSX.utils.sheet_to_json<User>(worksheet, {
-    defval: ''
-});
-
-// Create separate test for each Excel row
+// Create a separate test for each JSON row
 for (const user of users) {
 
     test(`Login test - ${user.username}`, async ({ page }) => {
